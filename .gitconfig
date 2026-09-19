@@ -1,15 +1,14 @@
-#[includeIf "gitdir:~/Development/_Personal/"]
-#	path = .gitconfig_personal
 [user]
 	name = Elise Ng
-        email = elise@eliseng.com
-        signingkey = 500E8F2282BB9052
+    email = elise@eliseng.com
+    signingkey = 500E8F2282BB9052
+[commit]
+	gpgsign = true
+[includeIf "gitdir:~/Development/_Oursky/"]
+    path = .gitconfig_oursky
 [core]
 	excludesfile = /Users/elise/.gitignore_global
 	editor = nano
-[commit]
-	template = /Users/elise/.stCommitMsg
-	gpgsign = true
 [gpg]
 	program = /opt/homebrew/bin/gpg
 [alias]
