@@ -1,4 +1,6 @@
 # gpg -> ssh
+killall ssh-agent gpg-agent
+eval $(gpg-agent --daemon --enable-ssh-support)
 unset SSH_AGENT_PID
 if [ "${gnupg_SSH_AUTH_SOCK_by:-0}" -ne $$ ]; then
   export SSH_AUTH_SOCK="${HOME}/.gnupg/S.gpg-agent.ssh"
@@ -65,7 +67,7 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(z zsh-syntax-highlighting zsh-autosuggestions ssh-agent)
+plugins=(z zsh-syntax-highlighting zsh-autosuggestions)
 
 # ssh-agent plugin config
 zstyle :omz:plugins:ssh-agent lazy yes
@@ -170,3 +172,11 @@ fpath=(/Users/elise/.docker/completions $fpath)
 autoload -Uz compinit
 compinit
 # End of Docker CLI completions
+
+# pnpm
+export PNPM_HOME='/Users/elise/Library/pnpm'
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
