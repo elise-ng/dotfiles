@@ -1,11 +1,11 @@
 # gpg -> ssh
-killall ssh-agent gpg-agent
-eval $(gpg-agent --daemon --enable-ssh-support)
-unset SSH_AGENT_PID
-if [ "${gnupg_SSH_AUTH_SOCK_by:-0}" -ne $$ ]; then
-  export SSH_AUTH_SOCK="${HOME}/.gnupg/S.gpg-agent.ssh"
-fi
-export GPG_TTY=$(tty)
+#killall ssh-agent gpg-agent
+#eval $(gpg-agent --daemon --enable-ssh-support)
+#unset SSH_AGENT_PID
+#if [ "${gnupg_SSH_AUTH_SOCK_by:-0}" -ne $$ ]; then
+#  export SSH_AUTH_SOCK="${HOME}/.gnupg/S.gpg-agent.ssh"
+#fi
+#export GPG_TTY=$(tty)
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
